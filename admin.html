@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin · House of Motret</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --cream: #fdf6ee;
+      --blush: #f2c4ce;
+      --rose: #c97b8a;
+      --gold: #b8956a;
+      --gold-light: #e8c99a;
+      --dark: #2a1f1a;
+      --mid: #6b4c3b;
+      --soft: #f7ece4;
+      --white: #fffaf7;
+      --sidebar-w: 240px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* ============ AUTH PAGES ============ */
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-page::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(242,196,206,0.3) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 85%, rgba(184,149,106,0.2) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .auth-box {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 420px;
+      border: 1px solid rgba(184,149,106,0.2);
+      box-shadow: 0 20px 60px rgba(42,31,26,0.12);
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .auth-logo .kanji {
+      font-size: 11px;
+      letter-spacing: 5px;
+      color: var(--rose);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .auth-logo h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--dark);
+      letter-spacing: 2px;
+    }
+
+    .auth-logo h1 span { color: var(--gold); font-style: italic; }
+
+    .auth-logo .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+
+    .auth-logo .divider::before,
+    .auth-logo .divider::after {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--gold-light);
+    }
+
+    .auth-logo .divider span { color: var(--rose); font-size: 12px; }
+
+    .auth-tabs {
+      display: flex;
+      gap: 0;
+      background: var(--soft);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 28px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--mid);
+      cursor: pointer;
+      border-radius: 10px;
+      transition: all 0.3s;
+      border: none;
+      background: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .auth-tab.active {
+      background: var(--white);
+      color: var(--dark);
+      box-shadow: 0 2px 8px rgba(42,31,26,0.1);
+    }
+
+    .auth-form { display: none; }
+    .auth-form.active { display: block; }
+
+    .field { margin-bottom: 16px; }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 7px;
+      font-weight: 500;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(107,76,59,0.4);
+      font-size: 13px;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      padding: 13px 14px 13px 38px;
+      border: 1px solid rgba(184,149,106,0.3);
+      border-radius: 10px;
+      background: var(--soft);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .input-wrap input:focus {
+      border-color: var(--gold);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(184,149,106,0.12);
+    }
+
+    .input-wrap input::placeholder { color: rgba(107,76,59,0.35); }
+
+    .btn-auth {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 8px;
+    }
+
+    .btn-auth:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(184,149,106,0.4); }
+    .btn-auth:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .auth-err {
+      background: rgba(201,123,138,0.1);
+      border: 1px solid rgba(201,123,138,0.3);
+      color: var(--rose);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .invite-hint {
+      font-size: 11px;
+      color: rgba(107,76,59,0.5);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* ============ DASHBOARD LAYOUT ============ */
+    #appShell { display: none; min-height: 100vh; }
+
+    /* SIDEBAR */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      z-index: 200;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-brand {
+      padding: 28px 24px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .sidebar-brand .kanji {
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      opacity: 0.6;
+    }
+
+    .sidebar-brand h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    .sidebar-brand h2 span { color: var(--gold); font-style: italic; }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 16px 12px;
+      overflow-y: auto;
+    }
+
+    .nav-label {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(232,201,154,0.4);
+      padding: 0 12px;
+      margin: 16px 0 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      color: rgba(253,246,238,0.55);
+      cursor: pointer;
+      transition: all 0.25s;
+      font-size: 13.5px;
+      font-weight: 400;
+      margin-bottom: 2px;
+    }
+
+    .nav-item i { width: 16px; text-align: center; font-size: 13px; }
+
+    .nav-item:hover { background: rgba(255,255,255,0.06); color: rgba(253,246,238,0.85); }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(184,149,106,0.25), rgba(201,123,138,0.15));
+      color: var(--gold-light);
+    }
+
+    .nav-item .badge {
+      margin-left: auto;
+      background: var(--rose);
+      color: white;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding: 16px 12px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: white;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .user-detail { flex: 1; overflow: hidden; }
+    .user-email { font-size: 11px; color: rgba(253,246,238,0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .btn-logout {
+      width: 100%;
+      padding: 9px;
+      background: rgba(201,123,138,0.15);
+      border: 1px solid rgba(201,123,138,0.2);
+      border-radius: 8px;
+      color: var(--blush);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-logout:hover { background: rgba(201,123,138,0.3); }
+
+    /* MAIN CONTENT */
+    .main-content {
+      margin-left: var(--sidebar-w);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid rgba(184,149,106,0.15);
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--dark);
+      letter-spacing: 1px;
+    }
+
+    .topbar-sub { font-size: 12px; color: var(--mid); margin-top: 1px; }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: var(--mid);
+      cursor: pointer;
+    }
+
+    /* PAGES */
+    .page { display: none; padding: 28px; flex: 1; }
+    .page.active { display: block; }
+
+    /* STAT CARDS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 22px 20px;
+      border: 1px solid rgba(184,149,106,0.15);
+      box-shadow: 0 4px 20px rgba(42,31,26,0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      opacity: 0.06;
+    }
+
+    .stat-card.total::after { background: var(--gold); }
+    .stat-card.selesai::after { background: var(--rose); }
+    .stat-card.pending::after { background: #7ab8a0; }
+
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card.total .stat-icon { background: rgba(184,149,106,0.12); color: var(--gold); }
+    .stat-card.selesai .stat-icon { background: rgba(201,123,138,0.12); color: var(--rose); }
+    .stat-card.pending .stat-icon { background: rgba(122,184,160,0.12); color: #5a9e86; }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label { font-size: 12px; color: var(--mid); }
+
+    /* SECTION HEADER */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--dark);
+      letter-spacing: 0.5px;
+    }
+
+    /* GENERATE CARD */
+    .gen-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 28px;
+      border: 1px solid rgba(184,149,106,0.15);
+      box-shadow: 0 4px 20px rgba(42,31,26,0.05);
+      margin-bottom: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+    .form-row.full { grid-template-columns: 1fr; }
+
+    .field-g label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 7px;
+      font-weight: 500;
+    }
+
+    .field-g input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid rgba(184,149,106,0.3);
+      border-radius: 10px;
+      background: var(--soft);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .field-g input:focus {
+      border-color: var(--gold);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(184,149,106,0.1);
+    }
+
+    .field-g input::placeholder { color: rgba(107,76,59,0.35); }
+
+    .btn-gen {
+      padding: 13px 28px;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-gen:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(184,149,106,0.4); }
+    .btn-gen:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    /* RESULT PREVIEW */
+    .result-preview {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(184,149,106,0.15);
+    }
+
+    .preview-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mid); margin-bottom: 10px; }
+
+    .preview-box {
+      background: var(--soft);
+      border: 1px solid rgba(184,149,106,0.2);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .preview-link {
+      background: rgba(184,149,106,0.08);
+      border: 1px solid rgba(184,149,106,0.25);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--mid);
+      word-break: break-all;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preview-link i { color: var(--gold); flex-shrink: 0; }
+
+    .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-wa {
+      flex: 1;
+      min-width: 140px;
+      background: #25d366;
+      color: white;
+      padding: 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+
+    .btn-wa:hover { background: #1fa855; }
+
+    .btn-copy {
+      flex: 1;
+      min-width: 140px;
+      background: var(--soft);
+      border: 1px solid rgba(184,149,106,0.3);
+      color: var(--mid);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.3s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-copy:hover { background: var(--blush); }
+
+    /* CLIENT TABLE */
+    .table-card {
+      background: var(--white);
+      border-radius: 18px;
+      border: 1px solid rgba(184,149,106,0.15);
+      box-shadow: 0 4px 20px rgba(42,31,26,0.05);
+      overflow: hidden;
+    }
+
+    .table-toolbar {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(184,149,106,0.1);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 9px 14px 9px 36px;
+      border: 1px solid rgba(184,149,106,0.25);
+      border-radius: 8px;
+      background: var(--soft);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--dark);
+      outline: none;
+      position: relative;
+    }
+
+    .search-wrap { position: relative; flex: 1; min-width: 180px; }
+    .search-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: rgba(107,76,59,0.4); font-size: 12px; }
+    .search-wrap input { width: 100%; padding: 9px 14px 9px 32px; border: 1px solid rgba(184,149,106,0.25); border-radius: 8px; background: var(--soft); font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--dark); outline: none; transition: all 0.3s; }
+    .search-wrap input:focus { border-color: var(--gold); background: var(--white); }
+
+    .filter-btn {
+      padding: 9px 14px;
+      border: 1px solid rgba(184,149,106,0.25);
+      border-radius: 8px;
+      background: var(--soft);
+      font-size: 12px;
+      color: var(--mid);
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .filter-btn.active, .filter-btn:hover { background: var(--gold); color: white; border-color: var(--gold); }
+
+    .refresh-btn {
+      padding: 9px 14px;
+      border: 1px solid rgba(184,149,106,0.25);
+      border-radius: 8px;
+      background: var(--soft);
+      font-size: 12px;
+      color: var(--mid);
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .refresh-btn:hover { background: var(--gold); color: white; border-color: var(--gold); }
+
+    /* TABLE */
+    .tbl-wrap { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; }
+
+    thead tr { border-bottom: 1px solid rgba(184,149,106,0.15); }
+
+    th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--mid);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 14px 16px;
+      font-size: 13.5px;
+      border-bottom: 1px solid rgba(184,149,106,0.07);
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(247,236,228,0.5); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-selesai { background: rgba(201,123,138,0.12); color: var(--rose); }
+    .badge-pending { background: rgba(184,149,106,0.12); color: var(--gold); }
+
+    .td-name { font-weight: 500; color: var(--dark); }
+    .td-date { font-size: 12px; color: var(--mid); }
+    .td-count { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 600; color: var(--rose); }
+
+    .tbl-actions { display: flex; gap: 6px; }
+
+    .tbl-btn {
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .tbl-btn.copy { background: rgba(184,149,106,0.12); color: var(--gold); }
+    .tbl-btn.copy:hover { background: var(--gold); color: white; }
+    .tbl-btn.del { background: rgba(201,123,138,0.1); color: var(--rose); }
+    .tbl-btn.del:hover { background: var(--rose); color: white; }
+    .tbl-btn.link { background: rgba(122,184,160,0.1); color: #5a9e86; }
+    .tbl-btn.link:hover { background: #5a9e86; color: white; }
+
+    /* EMPTY STATE */
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      color: rgba(107,76,59,0.45);
+    }
+
+    .empty-state i { font-size: 36px; margin-bottom: 12px; display: block; }
+    .empty-state p { font-size: 13px; }
+
+    /* INVITE CODE PAGE */
+    .invite-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .invite-card {
+      background: var(--white);
+      border: 1px solid rgba(184,149,106,0.2);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.3s;
+    }
+
+    .invite-card:hover { box-shadow: 0 4px 20px rgba(42,31,26,0.08); }
+
+    .invite-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .invite-code {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--dark);
+      letter-spacing: 2px;
+    }
+
+    .invite-meta { font-size: 11px; color: var(--mid); margin-top: 2px; }
+
+    .invite-del {
+      margin-left: auto;
+      padding: 6px 8px;
+      background: rgba(201,123,138,0.1);
+      border: none;
+      border-radius: 8px;
+      color: var(--rose);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .invite-del:hover { background: var(--rose); color: white; }
+
+    .btn-add-invite {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-add-invite:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(184,149,106,0.35); }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(42,31,26,0.5);
+      backdrop-filter: blur(8px);
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.show { opacity: 1; pointer-events: all; }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 28px;
+      width: 100%;
+      max-width: 400px;
+      transform: scale(0.95) translateY(10px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.2, 0.64, 1);
+    }
+
+    .modal-overlay.show .modal-box { transform: scale(1) translateY(0); }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .modal-sub { font-size: 13px; color: var(--mid); margin-bottom: 20px; }
+
+    .modal-btns { display: flex; gap: 10px; margin-top: 20px; }
+
+    .btn-modal-cancel {
+      flex: 1;
+      padding: 12px;
+      background: var(--soft);
+      border: 1px solid rgba(184,149,106,0.3);
+      border-radius: 10px;
+      color: var(--mid);
+      font-size: 14px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .btn-modal-cancel:hover { background: var(--blush); }
+
+    .btn-modal-ok {
+      flex: 1;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--rose), #a85e6e);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-modal-ok:hover { filter: brightness(1.05); }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--dark);
+      color: var(--gold-light);
+      padding: 11px 22px;
+      border-radius: 30px;
+      font-size: 13px;
+      opacity: 0;
+      transition: all 0.35s;
+      z-index: 99999;
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: 90vw;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* SPINNER */
+    .spinner {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main-content { margin-left: 0; }
+      .hamburger { display: block; }
+      .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(42,31,26,0.4);
+        z-index: 199;
+      }
+      .sidebar-overlay.show { display: block; }
+    }
+
+    .spinner-page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: var(--cream);
+    }
+
+    .spinner-page .loader {
+      text-align: center;
+    }
+
+    .spinner-page .loader .flower {
+      font-size: 40px;
+      animation: bloom 1.5s ease-in-out infinite alternate;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    @keyframes bloom {
+      from { transform: scale(0.85); opacity: 0.6; }
+      to { transform: scale(1.1); opacity: 1; }
+    }
+
+    .spinner-page .loader p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: var(--mid);
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div class="spinner-page" id="loadingScreen">
+  <div class="loader">
+    <span class="flower">🌸</span>
+    <p>Memuat...</p>
+  </div>
+</div>
+
+<!-- AUTH PAGE -->
+<div class="auth-page" id="authPage" style="display:none">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="kanji">花 · 撮影 · 思い出</div>
+      <h1>House of <span>Motret</span></h1>
+      <div class="divider"><span>✿</span></div>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('login')">Masuk</button>
+      <button class="auth-tab" onclick="switchTab('register')">Daftar</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="auth-form active" id="formLogin">
+      <div class="auth-err" id="loginErr"></div>
+      <div class="field">
+        <label>Email</label>
+        <div class="input-wrap">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="loginEmail" placeholder="admin@example.com">
+        </div>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="input-wrap">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="loginPass" placeholder="••••••••">
+        </div>
+      </div>
+      <button class="btn-auth" id="btnLogin" onclick="doLogin()">Masuk ✿</button>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="auth-form" id="formRegister">
+      <div class="auth-err" id="regErr"></div>
+      <div class="field">
+        <label>Email</label>
+        <div class="input-wrap">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="regEmail" placeholder="admin@example.com">
+        </div>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="input-wrap">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="regPass" placeholder="Min. 6 karakter">
+        </div>
+      </div>
+      <div class="field">
+        <label>Kode Undangan</label>
+        <div class="input-wrap">
+          <i class="fas fa-key"></i>
+          <input type="text" id="regCode" placeholder="Masukkan kode undangan" style="text-transform:uppercase">
+        </div>
+      </div>
+      <button class="btn-auth" id="btnRegister" onclick="doRegister()">Daftar ✿</button>
+      <div class="invite-hint">Hubungi owner untuk mendapatkan kode undangan</div>
+    </div>
+  </div>
+</div>
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- APP SHELL -->
+<div id="appShell">
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="kanji">花 · 撮影</div>
+      <h2>House of <span>Motret</span></h2>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-label">Menu</div>
+      <div class="nav-item active" onclick="showPage('dashboard')" data-page="dashboard">
+        <i class="fas fa-th-large"></i> Dashboard
+      </div>
+      <div class="nav-item" onclick="showPage('generate')" data-page="generate">
+        <i class="fas fa-link"></i> Generate Link
+      </div>
+      <div class="nav-item" onclick="showPage('clients')" data-page="clients">
+        <i class="fas fa-users"></i> Data Klien
+        <span class="badge" id="pendingBadge" style="display:none">0</span>
+      </div>
+      <div class="nav-label">Pengaturan</div>
+      <div class="nav-item" onclick="showPage('invites')" data-page="invites">
+        <i class="fas fa-key"></i> Kode Undangan
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div class="user-detail">
+          <div class="user-email" id="userEmail">-</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">
+        <i class="fas fa-sign-out-alt"></i> Keluar
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <button class="hamburger" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div>
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+        <div class="topbar-sub" id="topbarSub">Selamat datang di admin panel</div>
+      </div>
+      <button class="refresh-btn" onclick="refreshCurrentPage()" style="display:flex; align-items:center; gap:6px;">
+        <i class="fas fa-sync-alt"></i>
+      </button>
+    </div>
+
+    <!-- PAGE: DASHBOARD -->
+    <div class="page active" id="pageDashboard">
+      <div class="stats-grid">
+        <div class="stat-card total">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-label">Total Klien</div>
+        </div>
+        <div class="stat-card selesai">
+          <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-num" id="statSelesai">0</div>
+          <div class="stat-label">Sudah Pilih</div>
+        </div>
+        <div class="stat-card pending">
+          <div class="stat-icon"><i class="fas fa-clock"></i></div>
+          <div class="stat-num" id="statPending">0</div>
+          <div class="stat-label">Belum Pilih</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">Klien Terbaru</div>
+        <button class="refresh-btn" onclick="loadClients()"><i class="fas fa-sync-alt"></i> Refresh</button>
+      </div>
+      <div class="table-card">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Klien</th>
+                <th>Tanggal</th>
+                <th>Status</th>
+                <th>Dipilih</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardTbody">
+              <tr><td colspan="5"><div class="empty-state"><i class="fas fa-circle-notch fa-spin" style="color:var(--gold)"></i><p>Memuat...</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: GENERATE -->
+    <div class="page" id="pageGenerate">
+      <div class="gen-card">
+        <div class="section-title" style="margin-bottom:20px">Generate Link Klien Baru</div>
+        <div class="form-row">
+          <div class="field-g">
+            <label><i class="fas fa-user" style="opacity:0.5; margin-right:4px"></i> Nama Klien</label>
+            <input type="text" id="genName" placeholder="Contoh: Wedding Budi & Sari">
+          </div>
+          <div class="field-g">
+            <label><i class="fas fa-images" style="opacity:0.5; margin-right:4px"></i> Batas Pilih Foto</label>
+            <input type="number" id="genMax" value="10" min="1" max="500">
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="field-g">
+            <label><i class="fab fa-google-drive" style="opacity:0.5; margin-right:4px"></i> Link Folder Google Drive</label>
+            <input type="text" id="genDrive" placeholder="Paste link folder Google Drive mentahan">
+          </div>
+        </div>
+        <button class="btn-gen" id="btnGen" onclick="generate()">✿ &nbsp; Generate & Simpan</button>
+
+        <div class="result-preview" id="resultPreview">
+          <div class="preview-label">Link Klien</div>
+          <div class="preview-link"><i class="fas fa-link"></i> <span id="previewLink"></span></div>
+          <div class="preview-label">Preview Pesan WhatsApp</div>
+          <div class="preview-box" id="previewBox"></div>
+          <div class="action-row">
+            <a id="waLink" href="#" target="_blank" class="btn-wa"><i class="fab fa-whatsapp"></i> Kirim WhatsApp</a>
+            <button onclick="copyPesan()" class="btn-copy"><i class="fas fa-copy"></i> Salin Pesan</button>
+            <button onclick="copyLink()" class="btn-copy"><i class="fas fa-link"></i> Salin Link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: CLIENTS -->
+    <div class="page" id="pageClients">
+      <div class="table-card">
+        <div class="table-toolbar">
+          <div class="search-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Cari nama klien..." oninput="filterClients()">
+          </div>
+          <button class="filter-btn active" data-filter="all" onclick="setFilter(this, 'all')">Semua</button>
+          <button class="filter-btn" data-filter="SELESAI" onclick="setFilter(this, 'SELESAI')">Selesai</button>
+          <button class="filter-btn" data-filter="PENDING" onclick="setFilter(this, 'PENDING')">Pending</button>
+          <button class="refresh-btn" onclick="loadClients()"><i class="fas fa-sync-alt"></i></button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Klien</th>
+                <th>Tanggal</th>
+                <th>Max</th>
+                <th>Status</th>
+                <th>Dipilih</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="clientsTbody">
+              <tr><td colspan="6"><div class="empty-state"><i class="fas fa-circle-notch fa-spin" style="color:var(--gold)"></i><p>Memuat...</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: INVITES -->
+    <div class="page" id="pageInvites">
+      <div class="section-header" style="margin-bottom:20px">
+        <div class="section-title">Kode Undangan</div>
+        <button class="btn-add-invite" onclick="openAddInvite()">
+          <i class="fas fa-plus"></i> Buat Kode Baru
+        </button>
+      </div>
+      <div class="invite-grid" id="inviteGrid">
+        <div class="empty-state" style="grid-column:1/-1">
+          <i class="fas fa-circle-notch fa-spin" style="color:var(--gold)"></i>
+          <p>Memuat...</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+</div><!-- /appShell -->
+
+<!-- MODAL HAPUS -->
+<div class="modal-overlay" id="delModal">
+  <div class="modal-box">
+    <div class="modal-title">Hapus Klien?</div>
+    <div class="modal-sub" id="delModalSub">Data klien akan dihapus permanen.</div>
+    <div class="modal-btns">
+      <button class="btn-modal-cancel" onclick="closeModal('delModal')">Batal</button>
+      <button class="btn-modal-ok" id="delModalOk">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ADD INVITE -->
+<div class="modal-overlay" id="addInviteModal">
+  <div class="modal-box">
+    <div class="modal-title">Buat Kode Undangan</div>
+    <div class="modal-sub">Kode ini digunakan untuk mendaftarkan admin baru.</div>
+    <div class="field">
+      <label style="font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--mid); display:block; margin-bottom:7px; font-weight:500">Kode Undangan</label>
+      <div class="input-wrap">
+        <i class="fas fa-key"></i>
+        <input type="text" id="newInviteCode" placeholder="Contoh: MOTRET2024" style="text-transform:uppercase; width:100%; padding:13px 14px 13px 38px; border:1px solid rgba(184,149,106,0.3); border-radius:10px; background:var(--soft); color:var(--dark); font-family:'DM Sans',sans-serif; font-size:14px; outline:none;">
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-modal-cancel" onclick="closeModal('addInviteModal')">Batal</button>
+      <button class="btn-modal-ok" onclick="addInviteCode()" style="background:linear-gradient(135deg,var(--gold),var(--rose))">Simpan ✿</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- FIREBASE SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import { getFirestore, collection, doc, addDoc, getDocs, deleteDoc, query, orderBy, where, serverTimestamp, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  // ============================================================
+  // 🔥 GANTI DENGAN FIREBASE CONFIG KAMU
+  // ============================================================
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_AUTH_DOMAIN",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_STORAGE_BUCKET",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+  // ============================================================
+
+  // ============================================================
+  // ⚙️ KONFIGURASI
+  // ============================================================
+  const GALLERY_BASE_URL = "https://USERNAME.github.io/REPO/"; // ganti dengan URL gallery kamu
+  const ADMIN_WA = "628xxxxxxxxxx"; // nomor WA admin (format 628xxx)
+  // ============================================================
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let allClients = [];
+  let currentFilter = 'all';
+  let globalPesan = '';
+  let globalLink = '';
+
+  // ===== EXPOSE TO WINDOW =====
+  window.doLogin = doLogin;
+  window.doRegister = doRegister;
+  window.doLogout = doLogout;
+  window.switchTab = switchTab;
+  window.showPage = showPage;
+  window.generate = generate;
+  window.copyPesan = copyPesan;
+  window.copyLink = copyLink;
+  window.filterClients = filterClients;
+  window.setFilter = setFilter;
+  window.loadClients = loadClients;
+  window.openAddInvite = openAddInvite;
+  window.addInviteCode = addInviteCode;
+  window.closeModal = closeModal;
+  window.toggleSidebar = toggleSidebar;
+  window.closeSidebar = closeSidebar;
+  window.refreshCurrentPage = refreshCurrentPage;
+
+  // ===== AUTH STATE =====
+  onAuthStateChanged(auth, user => {
+    document.getElementById('loadingScreen').style.display = 'none';
+    if (user) {
+      document.getElementById('authPage').style.display = 'none';
+      document.getElementById('appShell').style.display = 'flex';
+      document.getElementById('userEmail').textContent = user.email;
+      document.getElementById('userAvatar').textContent = user.email[0].toUpperCase();
+      loadClients();
+      loadInvites();
+    } else {
+      document.getElementById('authPage').style.display = 'flex';
+      document.getElementById('appShell').style.display = 'none';
+    }
+  });
+
+  // ===== AUTH FUNCTIONS =====
+  function switchTab(tab) {
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+    if (tab === 'login') {
+      document.querySelectorAll('.auth-tab')[0].classList.add('active');
+      document.getElementById('formLogin').classList.add('active');
+    } else {
+      document.querySelectorAll('.auth-tab')[1].classList.add('active');
+      document.getElementById('formRegister').classList.add('active');
+    }
+    document.getElementById('loginErr').style.display = 'none';
+    document.getElementById('regErr').style.display = 'none';
+  }
+
+  async function doLogin() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    const btn = document.getElementById('btnLogin');
+    const err = document.getElementById('loginErr');
+    if (!email || !pass) { showErr(err, 'Email dan password wajib diisi'); return; }
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Masuk...';
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+    } catch (e) {
+      showErr(err, getAuthError(e.code));
+      btn.disabled = false;
+      btn.innerHTML = 'Masuk ✿';
+    }
+  }
+
+  async function doRegister() {
+    const email = document.getElementById('regEmail').value.trim();
+    const pass = document.getElementById('regPass').value;
+    const code = document.getElementById('regCode').value.trim().toUpperCase();
+    const btn = document.getElementById('btnRegister');
+    const err = document.getElementById('regErr');
+    if (!email || !pass || !code) { showErr(err, 'Semua field wajib diisi'); return; }
+    if (pass.length < 6) { showErr(err, 'Password minimal 6 karakter'); return; }
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Mendaftar...';
+    try {
+      // Cek kode undangan
+      const invSnap = await getDocs(query(collection(db, 'inviteCodes'), where('code', '==', code)));
+      if (invSnap.empty) { showErr(err, 'Kode undangan tidak valid'); btn.disabled = false; btn.innerHTML = 'Daftar ✿'; return; }
+      await createUserWithEmailAndPassword(auth, email, pass);
+      // Hapus kode setelah dipakai
+      invSnap.forEach(d => deleteDoc(d.ref));
+    } catch (e) {
+      showErr(err, getAuthError(e.code));
+      btn.disabled = false;
+      btn.innerHTML = 'Daftar ✿';
+    }
+  }
+
+  async function doLogout() {
+    await signOut(auth);
+  }
+
+  function showErr(el, msg) {
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+
+  function getAuthError(code) {
+    const map = {
+      'auth/invalid-email': 'Format email tidak valid',
+      'auth/user-not-found': 'Email tidak terdaftar',
+      'auth/wrong-password': 'Password salah',
+      'auth/email-already-in-use': 'Email sudah terdaftar',
+      'auth/weak-password': 'Password terlalu lemah',
+      'auth/invalid-credential': 'Email atau password salah',
+      'auth/too-many-requests': 'Terlalu banyak percobaan, coba lagi nanti',
+    };
+    return map[code] || 'Terjadi kesalahan. Coba lagi.';
+  }
+
+  // ===== NAVIGATION =====
+  let currentPage = 'dashboard';
+
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page' + name.charAt(0).toUpperCase() + name.slice(1)).classList.add('active');
+    document.querySelector(`[data-page="${name}"]`).classList.add('active');
+    currentPage = name;
+
+    const titles = {
+      dashboard: ['Dashboard', 'Ringkasan aktivitas klien'],
+      generate: ['Generate Link', 'Buat link galeri untuk klien baru'],
+      clients: ['Data Klien', 'Manajemen semua data klien'],
+      invites: ['Kode Undangan', 'Kelola kode undangan admin']
+    };
+
+    document.getElementById('topbarTitle').textContent = titles[name][0];
+    document.getElementById('topbarSub').textContent = titles[name][1];
+
+    closeSidebar();
+    if (name === 'clients') filterClients();
+  }
+
+  function refreshCurrentPage() {
+    loadClients();
+    if (currentPage === 'invites') loadInvites();
+  }
+
+  // ===== SIDEBAR MOBILE =====
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('sidebarOverlay').classList.toggle('show');
+  }
+
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('show');
+  }
+
+  // ===== GENERATE =====
+  async function generate() {
+    const name = document.getElementById('genName').value.trim();
+    const raw = document.getElementById('genDrive').value.trim();
+    const max = document.getElementById('genMax').value;
+    const btn = document.getElementById('btnGen');
+    if (!name || !raw) { showToast('⚠️ Nama klien dan link Drive wajib diisi!'); return; }
+
+    const match = raw.match(/[-\w]{25,}/);
+    const cleanId = match ? match[0] : raw;
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Menyimpan...';
+
+    try {
+      await addDoc(collection(db, 'clients'), {
+        name,
+        folderId: cleanId,
+        folderLink: raw,
+        max: parseInt(max),
+        status: 'PENDING',
+        selectedFiles: [],
+        createdAt: serverTimestamp()
+      });
+
+      const finalLink = GALLERY_BASE_URL + "?id=" + cleanId + "&max=" + max + "&name=" + encodeURIComponent(name);
+      globalLink = finalLink;
+      globalPesan = `Halo *${name}* 🌸\n\nTerima kasih telah mempercayakan momen spesial Anda kepada kami.\n\nBerikut link foto mentahan Anda:\n${raw}\n\nSilakan pilih *${max} foto* terbaik Anda melalui link di bawah ini:\n👉 ${finalLink}\n\nJika ada pertanyaan, jangan ragu menghubungi kami.\n\nSalam hangat,\n*House of Motret* 🌸`;
+
+      document.getElementById('previewLink').textContent = finalLink;
+      document.getElementById('previewBox').innerText = globalPesan;
+      document.getElementById('waLink').href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(globalPesan);
+      document.getElementById('resultPreview').style.display = 'block';
+
+      btn.disabled = false;
+      btn.innerHTML = '✿ &nbsp; Generate Lagi';
+      showToast('✅ Link berhasil dibuat!');
+      loadClients();
+    } catch (e) {
+      btn.disabled = false;
+      btn.innerHTML = '✿ &nbsp; Generate & Simpan';
+      showToast('❌ Gagal menyimpan: ' + e.message);
+    }
+  }
+
+  function copyPesan() {
+    navigator.clipboard.writeText(globalPesan).then(() => showToast('✅ Pesan disalin!')).catch(() => fallbackCopy(globalPesan));
+  }
+
+  function copyLink() {
+    navigator.clipboard.writeText(globalLink).then(() => showToast('✅ Link disalin!')).catch(() => fallbackCopy(globalLink));
+  }
+
+  function fallbackCopy(text) {
+    const el = document.createElement('textarea');
+    el.value = text;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    showToast('✅ Disalin!');
+  }
+
+  // ===== LOAD CLIENTS =====
+  async function loadClients() {
+    try {
+      const snap = await getDocs(query(collection(db, 'clients'), orderBy('createdAt', 'desc')));
+      allClients = [];
+      snap.forEach(d => allClients.push({ id: d.id, ...d.data() }));
+      updateStats();
+      renderDashboardTable();
+      filterClients();
+      const pending = allClients.filter(c => c.status === 'PENDING').length;
+      const badge = document.getElementById('pendingBadge');
+      if (pending > 0) { badge.style.display = 'inline'; badge.textContent = pending; }
+      else badge.style.display = 'none';
+    } catch (e) {
+      showToast('❌ Gagal memuat data: ' + e.message);
+    }
+  }
+
+  function updateStats() {
+    const total = allClients.length;
+    const selesai = allClients.filter(c => c.status === 'SELESAI').length;
+    const pending = total - selesai;
+    document.getElementById('statTotal').textContent = total;
+    document.getElementById('statSelesai').textContent = selesai;
+    document.getElementById('statPending').textContent = pending;
+  }
+
+  function renderDashboardTable() {
+    const tbody = document.getElementById('dashboardTbody');
+    const recent = allClients.slice(0, 10);
+    if (!recent.length) {
+      tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><i class="far fa-image"></i><p>Belum ada klien</p></div></td></tr>`;
+      return;
+    }
+    tbody.innerHTML = recent.map(c => clientRow(c, false)).join('');
+  }
+
+  function filterClients() {
+    const q = (document.getElementById('searchInput')?.value || '').toLowerCase();
+    const filtered = allClients.filter(c => {
+      const matchSearch = c.name.toLowerCase().includes(q);
+      const matchFilter = currentFilter === 'all' || c.status === currentFilter;
+      return matchSearch && matchFilter;
+    });
+    renderClientsTable(filtered);
+  }
+
+  function setFilter(btn, filter) {
+    currentFilter = filter;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterClients();
+  }
+
+  function renderClientsTable(clients) {
+    const tbody = document.getElementById('clientsTbody');
+    if (!clients.length) {
+      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><i class="far fa-image"></i><p>Tidak ada data</p></div></td></tr>`;
+      return;
+    }
+    tbody.innerHTML = clients.map(c => clientRow(c, true)).join('');
+  }
+
+  function clientRow(c, showMax) {
+    const date = c.createdAt ? new Date(c.createdAt.seconds * 1000).toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' }) : '-';
+    const count = c.selectedFiles ? c.selectedFiles.length : 0;
+    const badge = c.status === 'SELESAI'
+      ? `<span class="badge badge-selesai"><i class="fas fa-check-circle"></i> Selesai</span>`
+      : `<span class="badge badge-pending"><i class="fas fa-clock"></i> Pending</span>`;
+
+    const galLink = GALLERY_BASE_URL + "?id=" + c.folderId + "&max=" + (c.max || 10) + "&name=" + encodeURIComponent(c.name);
+
+    return `<tr>
+      <td class="td-name">${c.name}</td>
+      <td class="td-date">${date}</td>
+      ${showMax ? `<td>${c.max || 10}</td>` : ''}
+      <td>${badge}</td>
+      <td class="td-count">${count > 0 ? count + ' foto' : '-'}</td>
+      <td>
+        <div class="tbl-actions">
+          ${count > 0 ? `<button class="tbl-btn copy" onclick="copyFileList('${escAttr(c.selectedFiles?.join(', '))}')"><i class="fas fa-list"></i> Copy</button>` : ''}
+          <button class="tbl-btn link" onclick="copyClientLink('${escAttr(galLink)}')"><i class="fas fa-link"></i></button>
+          <button class="tbl-btn del" onclick="confirmDelete('${c.id}', '${escAttr(c.name)}')"><i class="fas fa-trash"></i></button>
+        </div>
+      </td>
+    </tr>`;
+  }
+
+  window.copyFileList = function(text) {
+    if (!text) return showToast('⚠️ Tidak ada file');
+    const sorted = text.split(', ').sort((a,b) => a.localeCompare(b, undefined, {numeric:true, sensitivity:'base'})).join('\n');
+    navigator.clipboard.writeText(sorted).then(() => showToast('✅ List A-Z disalin!')).catch(() => fallbackCopy(sorted));
+  };
+
+  window.copyClientLink = function(link) {
+    navigator.clipboard.writeText(link).then(() => showToast('✅ Link disalin!')).catch(() => fallbackCopy(link));
+  };
+
+  window.confirmDelete = function(id, name) {
+    document.getElementById('delModalSub').textContent = `Hapus data "${name}"? Tindakan ini tidak bisa dibatalkan.`;
+    document.getElementById('delModalOk').onclick = () => deleteClient(id);
+    openModal('delModal');
+  };
+
+  async function deleteClient(id) {
+    closeModal('delModal');
+    try {
+      await deleteDoc(doc(db, 'clients', id));
+      showToast('✅ Data klien dihapus');
+      loadClients();
+    } catch (e) {
+      showToast('❌ Gagal hapus: ' + e.message);
+    }
+  }
+
+  // ===== INVITE CODES =====
+  async function loadInvites() {
+    const grid = document.getElementById('inviteGrid');
+    try {
+      const snap = await getDocs(query(collection(db, 'inviteCodes'), orderBy('createdAt', 'desc')));
+      if (snap.empty) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><i class="fas fa-key" style="color:var(--gold-light)"></i><p>Belum ada kode undangan</p></div>`;
+        return;
+      }
+      grid.innerHTML = '';
+      snap.forEach(d => {
+        const data = d.data();
+        const div = document.createElement('div');
+        div.className = 'invite-card';
+        div.innerHTML = `
+          <div class="invite-icon"><i class="fas fa-key"></i></div>
+          <div>
+            <div class="invite-code">${data.code}</div>
+            <div class="invite-meta">Dibuat: ${data.createdAt ? new Date(data.createdAt.seconds*1000).toLocaleDateString('id-ID') : '-'}</div>
+          </div>
+          <button class="invite-del" onclick="deleteInvite('${d.id}')"><i class="fas fa-trash"></i></button>
+        `;
+        grid.appendChild(div);
+      });
+    } catch (e) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><p style="color:var(--rose)">Gagal memuat kode undangan</p></div>`;
+    }
+  }
+
+  function openAddInvite() {
+    document.getElementById('newInviteCode').value = '';
+    openModal('addInviteModal');
+  }
+
+  async function addInviteCode() {
+    const code = document.getElementById('newInviteCode').value.trim().toUpperCase();
+    if (!code) { showToast('⚠️ Kode tidak boleh kosong'); return; }
+    try {
+      await addDoc(collection(db, 'inviteCodes'), { code, createdAt: serverTimestamp() });
+      closeModal('addInviteModal');
+      showToast('✅ Kode undangan ditambahkan!');
+      loadInvites();
+    } catch (e) {
+      showToast('❌ Gagal: ' + e.message);
+    }
+  }
+
+  window.deleteInvite = async function(id) {
+    try {
+      await deleteDoc(doc(db, 'inviteCodes', id));
+      showToast('✅ Kode dihapus');
+      loadInvites();
+    } catch (e) {
+      showToast('❌ Gagal hapus');
+    }
+  };
+
+  // ===== MODAL =====
+  function openModal(id) { document.getElementById(id).classList.add('show'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+  // ===== TOAST =====
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  window.showToast = showToast;
+
+  // ===== UTILS =====
+  function escAttr(str) {
+    if (!str) return '';
+    return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+  }
+
+  // Enter key support
+  document.getElementById('loginPass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+  document.getElementById('loginEmail').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+  document.getElementById('regCode').addEventListener('keydown', e => {
+    e.target.value = e.target.value.toUpperCase();
+    if (e.key === 'Enter') doRegister();
+  });
+</script>
+
+</body>
+</html>
